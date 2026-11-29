@@ -1625,3 +1625,47 @@ body:has([data-theme="dark"]) #mkdp-toc-sidebar {
   padding-left: 0;
   list-style: none;
 }
+
+/* ````carousel 代码块转换后的图片列表 */
+.markdown-body .md-carousel {
+  margin: 16px 0;
+}
+
+.markdown-body .md-carousel figure {
+  margin: 0 0 20px;
+}
+
+.markdown-body .md-carousel img {
+  display: block;
+  max-width: 100%;
+  border-radius: 6px;
+  border: 1px solid #ddd6c8;
+}
+
+.markdown-body .md-carousel figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #7a6e5f;
+}
+
+[data-theme="dark"] .markdown-body .md-carousel img {
+  border-color: #3f454c;
+}
+
+[data-theme="dark"] .markdown-body .md-carousel figcaption {
+  color: #9da2a6;
+}
+
+/* 指向本机图片的链接转换后的图片（如表格中的留证截图） */
+.markdown-body img.md-inline-image {
+  display: block;
+  max-width: 100%;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: 1px solid #ddd6c8;
+  cursor: zoom-in;
+}
+
+[data-theme="dark"] .markdown-body img.md-inline-image {
+  border-color: #3f454c;
+}
