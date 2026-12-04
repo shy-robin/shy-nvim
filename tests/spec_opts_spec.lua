@@ -289,7 +289,7 @@ local precise_plugins = {
   ["img-clip.nvim"] = { keys = { "<leader>pi" } },
   ["translate.nvim"] = { cmd = "Translate", keys = { "<leader>tz", "<leader>te" } },
   ["nvim-picgo"] = { keys = { "<leader>pp", "<leader>pP" } },
-  ["nvim-tree.lua"] = { keys = { "<leader>e" } },
+  ["nvim-tree.lua"] = { keys = { "<leader>e", "<leader>E" } },
 }
 
 for name, expected in pairs(precise_plugins) do

@@ -428,7 +428,15 @@ return {
     require("config.directory_startup").open_nvim_tree_for_directory()
   end,
   keys = {
-    { "<leader>e", "<cmd>NvimTreeToggle<cr>", desc = "Toggle File Tree", silent = true },
+    {
+      "<leader>e",
+      function()
+        require("nvim-tree.api").tree.toggle({ find_file = false, focus = true, path = vim.fn.getcwd() })
+      end,
+      desc = "Toggle File Tree",
+      silent = true,
+    },
+    { "<leader>E", "<cmd>NvimTreeFindFileToggle!<cr>", desc = "Toggle File Tree At File Dir", silent = true },
   },
   opts = {
     sort_by = "case_sensitive",
