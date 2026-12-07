@@ -309,6 +309,19 @@ local function patch_heading_fold(p, options)
   )
 end
 
+local function patch_table_scroll(p, options)
+  if not copy_if_changed(p.mkdp_dir .. "/table-scroll.js", p.static_dir .. "/table-scroll.js", options) then
+    return false
+  end
+  return inject_html(
+    p.out_html,
+    "/_static/table-scroll.js",
+    "</head>",
+    '<script src="/_static/table-scroll.js" defer></script></head>',
+    options
+  )
+end
+
 local function patch_code_block(p, options)
   if not copy_if_changed(p.mkdp_dir .. "/code-block.js", p.static_dir .. "/code-block.js", options) then
     return false
@@ -361,6 +374,7 @@ function M.patch_all(options)
     and patch_heading_copy(p, options)
     and patch_image_viewer(p, options)
     and patch_heading_fold(p, options)
+    and patch_table_scroll(p, options)
     and patch_highlight_language(p, options)
 end
 

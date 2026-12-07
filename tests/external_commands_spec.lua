@@ -74,6 +74,7 @@ local function create_checkout(temp, git_kind)
   write(config_dir .. "/assets/mkdp/heading-copy.js", { "heading copy" })
   write(config_dir .. "/assets/mkdp/image-viewer.js", { "image viewer" })
   write(config_dir .. "/assets/mkdp/heading-fold.js", { "heading fold" })
+  write(config_dir .. "/assets/mkdp/table-scroll.js", { "table scroll" })
   if git_kind == "directory" then
     vim.fn.mkdir(plugin_dir .. "/.git", "p")
   elseif git_kind == "file" then

@@ -1669,3 +1669,16 @@ body:has([data-theme="dark"]) #mkdp-toc-sidebar {
 [data-theme="dark"] .markdown-body img.md-inline-image {
   border-color: #3f454c;
 }
+
+/* 宽表格：外层容器横向滚动，表格按内容撑开，列数多时不被裁掉 */
+.markdown-body .md-table-scroll {
+  overflow-x: auto;
+  margin: 1.2em 0;
+  border-radius: 8px;
+}
+
+.markdown-body .md-table-scroll > table {
+  width: auto;
+  min-width: 100%;
+  margin: 0;
+}
