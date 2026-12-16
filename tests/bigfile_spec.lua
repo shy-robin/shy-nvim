@@ -114,7 +114,7 @@ vim.api.nvim_create_user_command("SupermavenStop", function()
   supermaven_stop_calls = supermaven_stop_calls + 1
 end, {})
 
-vim.cmd("runtime plugin/matchparen.vim")
+vim.cmd("runtime! plugin/matchparen.lua plugin/matchparen.vim")
 assert(vim.g.loaded_matchparen ~= nil, "the real MatchParen plugin must start enabled")
 
 dofile(repo .. "/lua/config/options.lua")
