@@ -111,3 +111,10 @@ local deps_ok, deps = pcall(require, "util.dependencies")
 if deps_ok then
   deps.setup()
 end
+
+-- SSH 远程连接（尤其是 Mac 连远程 Mac mini）时，强制启用 OSC 52 同步到本地系统剪贴板，
+-- 避免 Neovim 误调远端机器自身的 pbcopy 或被 LazyVim 默认关闭 unnamedplus。
+if vim.env.SSH_TTY or vim.env.SSH_CONNECTION then
+  vim.opt.clipboard = "unnamedplus"
+  vim.g.clipboard = "osc52"
+end
