@@ -112,9 +112,26 @@ if deps_ok then
   deps.setup()
 end
 
--- SSH 远程连接（尤其是 Mac 连远程 Mac mini）时，强制启用 OSC 52 同步到本地系统剪贴板，
--- 避免 Neovim 误调远端机器自身的 pbcopy 或被 LazyVim 默认关闭 unnamedplus。
+-- SSH 远程连接（尤其是 Mac 连远程 Mac mini）时，copy 走 OSC 52 同步到本地系统剪贴板；
+-- paste 必须直接读内部寄存器，因为 Tmux 会拦截 OSC 52 的读取查询（?），导致 InsertEnter 等读取 + 寄存器时阻塞卡死 10 秒。
+-- （从本地电脑向远程 Neovim 粘贴外部文本直接使用 Cmd+V 即可。）
 if vim.env.SSH_TTY or vim.env.SSH_CONNECTION then
+  local function paste()
+    return {
+      vim.fn.split(vim.fn.getreg(""), "\n"),
+      vim.fn.getregtype(""),
+    }
+  end
   vim.opt.clipboard = "unnamedplus"
-  vim.g.clipboard = "osc52"
+  vim.g.clipboard = {
+    name = "OSC 52",
+    copy = {
+      ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+      ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+    },
+    paste = {
+      ["+"] = paste,
+      ["*"] = paste,
+    },
+  }
 end
