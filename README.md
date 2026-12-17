@@ -62,13 +62,11 @@ mv ~/.local/state/nvim ~/.local/state/nvim.bak
 mv ~/.cache/nvim ~/.cache/nvim.bak
 ```
 
-2. 克隆当前维护分支 `nvim-0.11`
+2. 克隆仓库
 
 ```shell
-git clone --depth 1 --branch nvim-0.11 https://github.com/shy-robin/shy-nvim ~/.config/nvim
+git clone --depth 1 https://github.com/shy-robin/shy-nvim ~/.config/nvim
 ```
-
-> 此命令不会改变 GitHub 默认分支；需要切换默认分支时请另行决定并在 GitHub 上操作。
 
 3. 删除 `.git` 文件夹，以便稍后将其添加到您自己的仓库
 

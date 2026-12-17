@@ -164,7 +164,8 @@ check(readme, "`goM`", "documented Markdown Preview list")
 for _, command in ipairs({ ":MarkdownPreviewToggle", ":MarkdownPreview", ":MarkdownPreviewStop" }) do
   check(readme, "`" .. command .. "`", "documented Markdown Preview command")
 end
-check(readme, "git clone --depth 1 --branch nvim-0.11", "maintenance branch clone command")
+check(readme, "git clone --depth 1 https://github.com/shy-robin/shy-nvim ~/.config/nvim", "main branch clone command")
+reject(readme, "--branch nvim-0.11", "obsolete nvim-0.11 branch clone flag")
 
 local edit_mappings = {
   {

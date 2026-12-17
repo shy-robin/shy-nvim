@@ -10,7 +10,7 @@
 - 从 coc.nvim 迁移到 Native LSP + blink.cmp，使用 Neovim 内置 LSP 实现代码补全、诊断、格式化等功能
 - 清理 Coc、ToggleTerm、OpenCode、Avante 和 llm.nvim 的失效配置与迁移残留
 - 最低 Neovim 版本要求升级至 0.11.2
-- README 更新为当前 fzf-lua、Supermaven、vim-floaterm 与 Markdown Preview 依赖说明，并注明 `nvim-0.11` 维护分支
+- README 更新为当前 fzf-lua、vim-floaterm 与 Markdown Preview 依赖说明，维护分支回归 `main`（历史版本通过 Git Tag 归档）
 
 ### To be added
 

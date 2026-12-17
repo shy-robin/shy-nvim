@@ -105,7 +105,7 @@ assert_workflow() {
   grep -F -- "$pattern" "$workflow" >/dev/null || fail "workflow missing $label: $pattern"
 }
 
-assert_workflow 'branches: [nvim-0.11]' 'maintenance branch trigger'
+assert_workflow 'branches: [main]' 'main branch trigger'
 assert_workflow 'workflow_dispatch:' 'manual trigger'
 assert_workflow 'contents: read' 'read-only contents permission'
 assert_workflow 'cancel-in-progress: true' 'stale run cancellation'

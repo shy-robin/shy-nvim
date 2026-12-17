@@ -2,9 +2,9 @@ name: Test
 
 on:
   push:
-    branches: [nvim-0.11]
+    branches: [main]
   pull_request:
-    branches: [nvim-0.11]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
