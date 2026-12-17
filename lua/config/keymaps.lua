@@ -202,3 +202,16 @@ end, { desc = "Copy File Location", silent = true })
 set("v", "<leader>cr", function()
   copy_location(true)
 end, { desc = "Copy File Location Range", silent = true })
+
+-- Neovim 0.13+ 原生多光标：保留 <C-h/j/k/l> 切窗口的同时，在 Normal 模式按 <Esc> 顺手清除多光标
+set("n", "<Esc>", function()
+  vim.cmd("noh")
+  LazyVim.cmp.actions.snippet_stop()
+  if vim.fn.has("nvim-0.13") == 1 then
+    local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+    if #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 }) > 0 then
+      vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+    end
+  end
+  return "<Esc>"
+end, { expr = true, desc = "Escape, Clear hlsearch and Multicursors" })
