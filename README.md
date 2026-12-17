@@ -19,7 +19,6 @@
 - 浮动终端 [vim-floaterm](https://github.com/voldikss/vim-floaterm)
 - 模糊搜索 [fzf-lua](https://github.com/ibhagwan/fzf-lua)
 - Markdown 预览 [markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim)
-- AI 代码补全 [supermaven-nvim](https://github.com/supermaven-inc/supermaven-nvim)
 - 代码调试 [nvim-dap](https://github.com/mfussenegger/nvim-dap)
 
 ## ⚡️ 前置条件
@@ -145,19 +144,6 @@ nvim
 | `F` | Normal、Visual、Operator-pending | Flash Treesitter jump，而非标准反向字符查找 |
 
 在 nvim-tree buffer 内，这些树专用键位有不同含义：`d` 删除节点、`s` 执行系统命令、`f` 开始实时过滤、`F` 清除实时过滤。
-
-## 🤖 AI 助手
-
-本配置只集成 Supermaven，用于 AI 代码自动补全：
-
-| 功能 | 快捷键 | 描述 |
-| --- | --- | --- |
-| 接受建议 | `<C-y>` | 接受代码补全建议 |
-| 清除建议 | `<C-]>` | 清除当前建议 |
-| 接受单词 | `<C-w>` | 接受下一个单词 |
-| 查看日志 | `<leader>asl` | 执行 `:SupermavenShowLog` |
-| 重启服务 | `<leader>asr` | 执行 `:SupermavenRestart` |
-| 开关服务 | `<leader>ast` | 通过 Snacks toggle 启动或停止 Supermaven |
 
 ## 🎓 入门教程
 

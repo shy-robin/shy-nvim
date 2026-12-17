@@ -24,6 +24,7 @@ local removed_terms = {
   "opencode",
   "toggleterm",
   "avante",
+  "supermaven",
 }
 
 local active_files = vim.fn.globpath(repo .. "/lua", "**/*.lua", false, true)
@@ -39,7 +40,6 @@ end
 check(vim.uv.fs_stat(repo .. "/.migration_backup") == nil, ".migration_backup must be removed")
 
 local required_stack = {
-  ["lua/plugins/supermaven.lua"] = "supermaven-inc/supermaven-nvim",
   ["lua/plugins/vim-floaterm.lua"] = "voldikss/vim-floaterm",
   ["lua/plugins/lsp.lua"] = "neovim/nvim-lspconfig",
   ["lua/plugins/blink.lua"] = "saghen/blink.cmp",
@@ -51,7 +51,6 @@ end
 
 local keymaps = read("lua/config/keymaps.lua")
 check(keymaps:find("FloatermKill!", 1, true) ~= nil, "quit mapping must preserve Floaterm cleanup")
-check(keymaps:find('require("supermaven-nvim.api")', 1, true) ~= nil, "Supermaven toggle must be preserved")
 
 if #failures > 0 then
   error("migration cleanup assertions failed:\n- " .. table.concat(failures, "\n- "))

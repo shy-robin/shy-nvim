@@ -109,18 +109,12 @@ package.preload["noice.config"] = function()
   }
 end
 
-local supermaven_stop_calls = 0
-vim.api.nvim_create_user_command("SupermavenStop", function()
-  supermaven_stop_calls = supermaven_stop_calls + 1
-end, {})
-
 vim.cmd("runtime! plugin/matchparen.lua plugin/matchparen.vim")
 assert(vim.g.loaded_matchparen ~= nil, "the real MatchParen plugin must start enabled")
 
 dofile(repo .. "/lua/config/options.lua")
 local snacks_spec = dofile(repo .. "/lua/plugins/snacks.lua")
 require("snacks").setup({ bigfile = snacks_spec.opts.bigfile })
-local supermaven_condition = dofile(repo .. "/lua/plugins/supermaven.lua").opts.condition
 
 local window_option_names = {
   "foldmethod",
@@ -215,7 +209,6 @@ local function cleanup_test_state()
   colorizer.is_attached = true
   colorizer.fail_is_attached = false
   colorizer.fail_detach = false
-  supermaven_stop_calls = 0
   vim.o.cmdheight = 0
   if vim.g.loaded_matchparen == nil and vim.fn.exists(":DoMatchParen") ~= 0 then
     pcall(vim.cmd, "DoMatchParen")
@@ -293,7 +286,6 @@ test("restores one window after normal to huge to normal and keeps memory undo",
     list = true,
   }
   set_window_options(win, original)
-  assert(supermaven_condition() == false, "Supermaven condition must allow an ordinary buffer")
 
   local huge_buf = edit(huge)
   assert(
@@ -312,8 +304,6 @@ test("restores one window after normal to huge to normal and keeps memory undo",
   assert(vim.bo[huge_buf].swapfile == false, "huge buffer must disable swapfile")
   assert(vim.bo[huge_buf].undofile == false, "huge buffer must disable persistent undo")
   assert(vim.bo[huge_buf].undolevels ~= -1, "huge buffer must keep in-memory undo enabled")
-  assert(supermaven_condition() == true, "Supermaven condition must reject a bigfile buffer")
-  assert(supermaven_stop_calls == 0, "bigfile setup must not stop Supermaven globally")
 
   local first = vim.api.nvim_buf_get_lines(huge_buf, 0, 1, false)[1]
   vim.api.nvim_buf_set_lines(huge_buf, 0, 1, false, { "changed" })

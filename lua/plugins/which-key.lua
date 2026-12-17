@@ -52,16 +52,8 @@ return {
         group = "Images",
       },
       {
-        "<leader>a",
-        group = "AI",
-      },
-      {
         "<leader>l",
         group = "Lazy",
-      },
-      {
-        "<leader>as",
-        group = "Supermaven",
       },
       {
         "<leader>O",

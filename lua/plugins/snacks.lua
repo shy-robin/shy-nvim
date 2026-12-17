@@ -67,7 +67,7 @@ return {
       -- Enable or disable features when big file detected
       ---@param ctx {buf: number, ft:string}
       setup = function(ctx)
-        -- 标识大文件类型（LazyVim/Supermaven 据此不挂载 Treesitter/LSP/补全）。
+        -- 标识大文件类型（LazyVim/Blink 据此不挂载 Treesitter/LSP/补全）。
         -- 必须放在最前，避免后续可选插件减负失败时遗漏 bigfile 标志。
         vim.b.bigfile = true
 

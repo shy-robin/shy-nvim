@@ -122,23 +122,6 @@ end, { desc = "LazyVim Changelog" })
 del("n", "<leader>ft")
 del("n", "<leader>fT")
 
--- Supermaven 开关
-Snacks.toggle({
-  name = "Supermaven",
-  get = function()
-    local api = require("supermaven-nvim.api")
-    return api.is_running() or false
-  end,
-  set = function(enabled)
-    local api = require("supermaven-nvim.api")
-    if enabled then
-      api.start()
-    else
-      api.stop()
-    end
-  end,
-}):map("<leader>ast")
-
 -- 使用 <leader>N 代替，避免 org-roam 键位冲突
 del("n", "<leader>n")
 

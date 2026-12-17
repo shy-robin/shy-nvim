@@ -29,7 +29,6 @@ end
 local readme = read("README.md")
 local lazy_config = read("lua/config/lazy.lua")
 local fzf = read("lua/plugins/fzf.lua")
-local supermaven = read("lua/plugins/supermaven.lua")
 local lazygit = read("lua/plugins/lazygit.lua")
 local floaterm = read("lua/plugins/vim-floaterm.lua")
 local markdown_preview = read("lua/plugins/markdown-preview.lua")
@@ -93,22 +92,7 @@ check(readme, "neovim](https://neovim.io/) >= **0.11.2**", "minimum Neovim versi
 check(lazygit, '"kdheepak/lazygit.nvim"', "configured lazygit integration")
 check(readme, "https://github.com/kdheepak/lazygit.nvim", "documented lazygit integration")
 
-check(supermaven, '"supermaven-inc/supermaven-nvim"', "configured AI provider")
-check(supermaven, 'accept_suggestion = "<C-y>"', "configured Supermaven accept mapping")
-check(supermaven, 'clear_suggestion = "<C-]>"', "configured Supermaven clear mapping")
-check(supermaven, 'accept_word = "<C-w>"', "configured Supermaven word mapping")
-check(supermaven, '{ "<leader>asl", "<cmd>SupermavenShowLog<cr>"', "configured Supermaven log mapping")
-check(supermaven, '{ "<leader>asr", "<cmd>SupermavenRestart<cr>"', "configured Supermaven restart mapping")
-check(keymaps, 'map("<leader>ast")', "configured Supermaven toggle mapping")
-check(keymaps, "api.start()", "configured Supermaven start behavior")
-check(keymaps, "api.stop()", "configured Supermaven stop behavior")
-check(readme, "https://github.com/supermaven-inc/supermaven-nvim", "documented AI provider")
-for _, mapping in ipairs({ "<C-y>", "<C-]>", "<C-w>", "<leader>asl", "<leader>asr", "<leader>ast" }) do
-  check(readme, "`" .. mapping .. "`", "documented Supermaven mapping")
-end
-check(readme, "`:SupermavenShowLog`", "documented Supermaven log behavior")
-check(readme, "`:SupermavenRestart`", "documented Supermaven restart behavior")
-for _, removed in ipairs({ "avante.nvim", "llm.nvim", "opencode.nvim" }) do
+for _, removed in ipairs({ "avante.nvim", "llm.nvim", "opencode.nvim", "supermaven-nvim" }) do
   reject(readme:lower(), removed, "AI provider list")
 end
 
